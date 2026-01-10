@@ -1,0 +1,5 @@
+{
+  "name": "Gemini 2048 Strategy Edition",
+  "description": "A high-performance, responsive 2048 game featuring an AI-powered strategy assistant powered by Gemini to help you reach the elusive 2048 tile.",
+  "requestFramePermissions": []
+}
