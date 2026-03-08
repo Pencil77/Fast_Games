@@ -46,7 +46,8 @@ const App: React.FC = () => {
       grid: last.grid,
       score: last.score,
       history: prev.history.slice(0, -1),
-      gameOver: false
+      gameOver: false,
+      won: hasWon(last.grid)
     }));
   };
 
@@ -84,7 +85,7 @@ const App: React.FC = () => {
         score: newScore,
         bestScore: newBest,
         gameOver: gameIsOver,
-        won: userWon && !prev.won,
+        won: prev.won || userWon,
         history: [...prev.history, { grid: prev.grid, score: prev.score }].slice(-20)
       };
     });
@@ -149,33 +150,33 @@ const App: React.FC = () => {
 
   return (
     <div 
-      className="min-h-screen flex flex-col items-center px-4 py-8 select-none touch-none"
+      className="min-h-screen flex flex-col items-center px-4 py-8 select-none touch-none bg-gradient-to-b from-[#faf8ef] via-[#f5f0e6] to-[#efe6d6]"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      <header className="w-full max-w-[400px] flex flex-col gap-4 mb-6">
+      <header className="w-full max-w-[420px] flex flex-col gap-4 mb-6 bg-white/35 backdrop-blur-sm border border-white/40 p-4 rounded-2xl shadow-[0_10px_30px_rgba(119,110,101,0.12)]">
         <div className="flex justify-between items-center">
           <h1 className="text-6xl font-extrabold text-[#776e65]">2048</h1>
           <div className="flex gap-2">
-            <div className="bg-[#bbada0] px-4 py-2 rounded-md text-white text-center min-w-[80px]">
+            <div className="bg-gradient-to-b from-[#bdaea0] to-[#aa9888] px-4 py-2 rounded-xl text-white text-center min-w-[86px] shadow-md">
               <div className="text-xs font-bold uppercase opacity-80">Score</div>
               <div className="text-xl font-bold">{state.score}</div>
             </div>
-            <div className="bg-[#bbada0] px-4 py-2 rounded-md text-white text-center min-w-[80px]">
+            <div className="bg-gradient-to-b from-[#bdaea0] to-[#aa9888] px-4 py-2 rounded-xl text-white text-center min-w-[86px] shadow-md">
               <div className="text-xs font-bold uppercase opacity-80">Best</div>
               <div className="text-xl font-bold">{state.bestScore}</div>
             </div>
           </div>
         </div>
 
-        <div className="flex justify-between items-center text-[#776e65]">
+        <div className="flex flex-wrap justify-between gap-3 items-center text-[#776e65]">
           <p className="text-lg font-medium leading-tight">
             Join the numbers and get to the <strong>2048 tile!</strong>
           </p>
           <div className="flex gap-2">
             <button
               onClick={toggleMute}
-              className="bg-[#bbada0] text-white p-2 rounded-md hover:bg-[#9e8b7a] transition-colors flex items-center justify-center"
+              className="bg-gradient-to-b from-[#bdaea0] to-[#aa9888] text-white p-2.5 rounded-xl hover:brightness-95 active:scale-95 transition-all shadow-md flex items-center justify-center"
               title={isMuted ? "Unmute" : "Mute"}
             >
               {isMuted ? (
@@ -192,13 +193,13 @@ const App: React.FC = () => {
             <button
               onClick={undo}
               disabled={state.history.length === 0}
-              className={`px-4 py-2 rounded-md font-bold text-white transition-colors ${state.history.length === 0 ? 'bg-gray-300' : 'bg-[#8f7a66] hover:bg-[#7f6a56]'}`}
+              className={`px-4 py-2.5 rounded-xl font-bold text-white transition-all shadow-md ${state.history.length === 0 ? 'bg-gray-300 cursor-not-allowed' : 'bg-gradient-to-b from-[#9f8a76] to-[#8f7a66] hover:brightness-95 active:scale-95'}`}
             >
               Undo
             </button>
             <button
               onClick={restart}
-              className="bg-[#8f7a66] text-white px-4 py-2 rounded-md font-bold hover:bg-[#7f6a56] transition-colors"
+              className="bg-gradient-to-b from-[#9f8a76] to-[#8f7a66] text-white px-4 py-2.5 rounded-xl font-bold hover:brightness-95 active:scale-95 transition-all shadow-md"
             >
               New Game
             </button>
@@ -215,13 +216,13 @@ const App: React.FC = () => {
         />
       </main>
 
-      <footer className="mt-12 text-[#776e65] text-center max-w-[600px] px-4">
+      <footer className="mt-12 text-[#6d645a] text-center max-w-[600px] px-4">
         <h4 className="font-bold text-lg mb-2 underline decoration-[#edc22e] decoration-4">HOW TO PLAY:</h4>
         <p className="text-sm">
           Use your <strong>arrow keys</strong> or <strong>swipe</strong> to move the tiles. 
           When two tiles with the same number touch, they <strong>merge into one!</strong>
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-4 text-xs opacity-60 text-gray-400">
+        <div className="mt-6 flex flex-wrap justify-center gap-4 text-xs text-[#8b8178]">
           <span>Responsive 2048 Game</span>
           <span>Built with React + Tailwind</span>
           <span>© 2024 Classic 2048 Edition</span>

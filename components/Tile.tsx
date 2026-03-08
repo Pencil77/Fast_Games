@@ -15,7 +15,7 @@ const Tile: React.FC<TileProps> = ({ tile }) => {
   // The inner div handles the visual style and the "pop/merge" scale animations.
   return (
     <div
-      className="absolute inset-0 transition-all duration-150 ease-in-out pointer-events-none"
+      className="absolute inset-0 transition-all duration-150 ease-out pointer-events-none"
       style={{
         transform: `translate(${tile.col * 100}%, ${tile.row * 100}%)`,
         width: '25%',
@@ -27,12 +27,12 @@ const Tile: React.FC<TileProps> = ({ tile }) => {
       <div
         className={`
           w-full h-full flex items-center justify-center 
-          rounded-md font-bold shadow-sm
+          rounded-lg font-extrabold shadow-[0_10px_18px_rgba(50,40,30,0.22)]
           ${styles.bg} ${styles.text} ${styles.size || 'text-4xl'}
           ${tile.mergedFrom ? 'tile-merge' : 'tile-pop'}
         `}
       >
-        <div className="w-full h-full flex items-center justify-center rounded-sm bg-opacity-10 bg-white">
+        <div className="w-full h-full flex items-center justify-center rounded-md bg-gradient-to-b from-white/35 via-white/10 to-transparent border border-white/15">
           {tile.value}
         </div>
       </div>
