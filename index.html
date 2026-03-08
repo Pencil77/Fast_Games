@@ -10,21 +10,22 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #faf8ef;
+            background: linear-gradient(180deg, #faf8ef 0%, #f3ecdf 55%, #ece0ce 100%);
             color: #776e65;
             margin: 0;
             overflow-x: hidden;
+            min-height: 100vh;
         }
         /* We use scale transformations that don't affect translation */
         .tile-pop {
-            animation: pop 200ms ease-in-out forwards;
+            animation: pop 180ms ease-out forwards;
         }
         @keyframes pop {
             0% { transform: scale(0); }
             100% { transform: scale(1); }
         }
         .tile-merge {
-            animation: merge 150ms ease-in-out forwards;
+            animation: merge 160ms ease-in-out forwards;
         }
         @keyframes merge {
             0% { transform: scale(1); }
